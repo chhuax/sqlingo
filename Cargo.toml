@@ -1,0 +1,40 @@
+[package]
+name = "sqlingo"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "A fast SQL translator that converts between different SQL dialects (PostgreSQL, MySQL, Oracle, etc.)"
+license = "Apache-2.0"
+repository = "https://github.com/yourusername/sqlingo"
+homepage = "https://github.com/yourusername/sqlingo"
+documentation = "https://docs.rs/sqlingo"
+readme = "README.md"
+keywords = ["sql", "parser", "translator", "database", "dialect"]
+categories = ["database", "parser-implementations"]
+
+[dependencies]
+# No external dependencies for core functionality!
+
+[dev-dependencies]
+criterion = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.bench]
+inherits = "release"
+
+[[bench]]
+name = "parse_benchmark"
+harness = false
+
+[lib]
+name = "sqlingo"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sqlingo"
+path = "src/main.rs"
